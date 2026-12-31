@@ -129,7 +129,7 @@ details summary{font-weight:700;cursor:pointer;padding:10px 0;min-height:44px}
 {
 const inClaude=!!(self.claude&&self.claude.use);
 const TITEL='Tilbage til folkeskolen',ART_URL='';
-const BROKERS=self.TF_BROKERS||['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'],PRE='folkeskolen-7b-9x2q/';
+const BROKERS=self.TF_BROKERS||[['wss://public.cloud.shiftr.io','public','public'],'wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'],PRE='folkeskolen-7b-9x2q/';
 /* ---------- små hjælpere ---------- */
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -169,7 +169,7 @@ async function dbNet(){const db=await self.claude.use('db');if(!db)return null;c
   onPlayers(f){db.collection('players').onSnapshot(s=>s.docs.forEach(d=>f(d.id,d.data())),e=>net.onerr&&net.onerr(e))},async clear(){try{const s=await db.collection('players').get();s.docs.forEach(d=>this.set('players/'+d.id,null))}catch(e){}}}}
 async function mqNet(room,key){if(!self.mqtt)await lib('mqtt.min.js','https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js');
  const base=PRE+room+'/',subs=[],last={},mine={};let seq=Date.now();const top=p=>p==='host'||p==='cmd'?p+'-'+key:p;
- const cs=BROKERS.map(u=>{const c=self.mqtt.connect(u,{protocolVersion:4,clean:true,reconnectPeriod:2500,connectTimeout:9000,clientId:'tf'+uid(12)});
+ const cs=BROKERS.map(b=>{const [u,username,password]=[].concat(b),c=self.mqtt.connect(u,{username,password,protocolVersion:4,clean:true,reconnectPeriod:2500,connectTimeout:20000,clientId:'tf'+uid(12)});
   c.on('connect',()=>{subs.forEach(s=>c.subscribe(base+s.t,{qos:1}));Object.keys(mine).forEach(p=>c.publish(base+p,mine[p],{qos:1}));net&&net.onup&&net.onup()});c.on('error',()=>{});
   c.on('message',(t,b)=>{let m;try{m=JSON.parse(b)}catch(e){return}if(!m||typeof m.n!=='number')return;t=t.slice(base.length);if(last[t]>=m.n)return;last[t]=m.n;subs.forEach(s=>s.f(t,m.d))});return c});
  const send=p=>cs.forEach(c=>c.connected&&c.publish(base+p,mine[p],{qos:1})),sub=(t,f)=>{subs.push({t,f});cs.forEach(c=>c.connected&&c.subscribe(base+t,{qos:1}))};
