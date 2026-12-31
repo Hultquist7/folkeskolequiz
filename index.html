@@ -126,9 +126,9 @@ details summary{font-weight:700;cursor:pointer;padding:10px 0;min-height:44px}
 .skaerm .lag{font-size:17px}#pvb{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:25;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--papir);border:2px solid var(--blaek);border-radius:12px;padding:8px 8px 8px 16px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 </style>
 <div id="app"><div class="pick"><h1>Tilbage til folkeskolen</h1><p>Finder klasselokalet …</p></div></div>
-<script src="kort.js?v=4"></script>
-<script src="spoergsmaal.js?v=4"></script>
-<script src="klasse.js?v=4"></script>
+<script src="kort.js?v=5"></script>
+<script src="spoergsmaal.js?v=5"></script>
+<script src="klasse.js?v=5"></script>
 <script>
 'use strict';
 {
@@ -213,7 +213,7 @@ function lilleKort(cv,pin,sat){const rod=cv.parentNode;const c=cv.getContext('2d
   return ()=>{ro.disconnect();cancelAnimationFrame(raf)}}
 /* Tegnede figurer. En tegning er tekst: "x y x y|x y ..." med ét stykke pr. streg, i et felt på 200 x 150.
    doemTegning finder yderkanten, retter den ud til det søgte antal hjørner og måler vinkler og sider med god plads til rystede fingre */
-const FORM={trapez:{n:'Et trapez',p:'22,118 62,30 138,30 180,118'},trekant:{n:'En trekant',p:'28,122 96,24 174,122'},retvinklet:{n:'En retvinklet trekant',p:'40,122 40,26 168,122'},kvadrat:{n:'Et kvadrat',p:'52,122 52,28 146,28 146,122'},rektangel:{n:'Et rektangel',p:'24,112 24,40 176,40 176,112'},parallelogram:{n:'Et parallelogram',p:'20,116 64,36 180,36 136,116'},rombe:{n:'En rombe',p:'100,18 156,75 100,132 44,75'},femkant:{n:'En femkant',p:'100,18 158,60 136,128 64,128 42,60'},sekskant:{n:'En sekskant',p:'66,22 134,22 168,75 134,128 66,128 32,75'},cirkel:{n:'En cirkel'},andet:{n:'Værten vurderer'}};
+const FORM={trapez:{n:'Et trapez',p:'22,118 62,30 138,30 180,118'},trekant:{n:'En trekant',p:'28,122 96,24 174,122'},retvinklet:{n:'En retvinklet trekant',p:'40,122 40,26 168,122'},kvadrat:{n:'Et kvadrat',p:'52,122 52,28 146,28 146,122'},rektangel:{n:'Et rektangel',p:'24,112 24,40 176,40 176,112'},parallelogram:{n:'Et parallelogram',p:'20,116 64,36 180,36 136,116'},rombe:{n:'En rombe',p:'100,18 156,75 100,132 44,75'},deltoide:{n:'En deltoide',p:'100,12 142,50 100,138 58,50'},femkant:{n:'En femkant',p:'100,18 158,60 136,128 64,128 42,60'},sekskant:{n:'En sekskant',p:'66,22 134,22 168,75 134,128 66,128 32,75'},cirkel:{n:'En cirkel'},andet:{n:'Værten vurderer'}};
 const formSvg=f=>`<svg class="fig" viewBox="0 0 200 150">${f==='cirkel'?'<circle cx="100" cy="75" r="55"/>':FORM[f]&&FORM[f].p?`<path d="M${FORM[f].p}Z"/>`:''}</svg>`;
 const streger=v=>String(v||'').split('|').map(x=>{const n=x.trim().split(/\s+/).map(Number),o=[];for(let i=0;i+1<n.length;i+=2)if(isFinite(n[i])&&isFinite(n[i+1]))o.push([n[i],n[i+1]]);return o}).filter(x=>x.length);
 /* stor: skærer den tomme kant væk, så små tegninger også kan ses på tavlen */
@@ -240,6 +240,8 @@ function doemTegning(v,form){if(form==='andet')return {ok:true,hv:'Værten vurde
  const d1=mel(ret[0],ret[2]),d2=mel(ret[1],ret[3]),vinkler=hj.every(h=>Math.abs(h-90)<=17);
  if(form==='trapez'){const k=d1<=d2?0:1,min=Math.min(d1,d2),max=Math.max(d1,d2),lg=Math.min(side[k],side[k+2])/Math.max(side[k],side[k+2]);return min>14?nej('Ingen af siderne er parallelle'):max<9||lg>.9?nej('Begge par sider er parallelle'):{ok:true,hv:'To sider er parallelle'}}
  if(form==='rektangel')return vinkler?{ok:true,hv:'Den har fire rette vinkler'}:nej('Hjørnerne er ikke rette');if(form==='kvadrat')return !vinkler?nej('Hjørnerne er ikke rette'):lige<.74?nej('Siderne er ikke lige lange'):{ok:true,hv:'Fire lige lange sider og rette vinkler'};
+ if(form==='deltoide'){const lig=(a,b)=>Math.min(a,b)/Math.max(a,b),par=k=>({a:Math.min(lig(side[k],side[(k+1)%4]),lig(side[(k+2)%4],side[(k+3)%4])),f:lig(side[k]+side[(k+1)%4],side[(k+2)%4]+side[(k+3)%4]),m:(()=>{const a=V[(k+1)%4],c=V[(k+3)%4],u=V[k],w=V[(k+2)%4];return Math.abs(kryds(a,c,[(u[0]+w[0])/2,(u[1]+w[1])/2]))/(af(a,c)*af(u,w)||1)})()}),b=[par(0),par(1)].sort((x,y)=>y.a-x.a)[0],dg=mel(Math.atan2(V[2][1]-V[0][1],V[2][0]-V[0][0]),Math.atan2(V[3][1]-V[1][1],V[3][0]-V[1][0]));
+  return b.a<.72||dg<72||b.m>.12?nej('Den har ikke to par lige lange nabosider'):b.f>.88?nej('Alle fire sider er næsten lige lange'):{ok:true,hv:'To par lige lange nabosider'}}
  if(d1>16||d2>16)return nej('Siderne er ikke parallelle to og to');if(form==='rombe')return lige<.72?nej('Siderne er ikke lige lange'):{ok:true,hv:'Fire lige lange sider'};return {ok:true,hv:'Siderne er parallelle to og to'}}
 
 const FIG={

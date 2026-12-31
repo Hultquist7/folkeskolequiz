@@ -14,7 +14,7 @@ self.FAG={
 mat:{t:'Matematik',d:'Lommeregneren må blive i tasken. Her er ingen regnestykker, men du skal kunne tegne.',q:[
  {id:'m1',k:'tegn',s:45,q:'Hvordan ser et trapez ud?',form:'trapez',f:'Et trapez har to parallelle sider, som ikke er lige lange.'},
  {id:'m2',k:'mc',s:25,q:'Hvordan begynder pi?',big:'π',o:['3,1514','3,1451','3,4115','3,1415'],a:3,f:'3,14159 og så videre. Decimalerne stopper aldrig og gentager sig ikke.'},
- {id:'m3',k:'mc',s:25,q:'Hvad kaldes tallet phi også?',big:'φ',o:['Det gyldne snit','Den magiske tier','Det uendelige tal','Cirklens konstant'],a:0,f:'Phi er cirka 1,618 og kaldes det gyldne snit.'},
+ {id:'m6',k:'tegn',s:45,q:'Hvordan ser en deltoide ud?',form:'deltoide',f:'En deltoide kaldes også en dragefirkant. Den har to par lige lange nabosider, ligesom en papirdrage.'},
  {id:'m4',k:'mc',s:25,q:'Hvad hedder den længste side i en retvinklet trekant?',fig:'trekant',o:['Katete','Median','Hypotenuse','Diagonal'],a:2,f:'Hypotenusen ligger over for den rette vinkel. De to andre sider er kateter.'},
  {id:'m5',k:'mc',s:30,q:'Hvilket af tallene er et primtal?',o:['21','27','29','33'],a:2,f:'29 kan kun deles med 1 og sig selv. De tre andre kan deles med 3.'}]},
 dan:{t:'Dansk',d:'Sæt kommaer, og find ordene. I trykker direkte i sætningen på telefonen.',q:[
