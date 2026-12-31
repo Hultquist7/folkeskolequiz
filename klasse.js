@@ -94,10 +94,11 @@ self.Klasse=function(cv,onmove){
  const dist=()=>{const t=Math.tan(C.fov*Math.PI/360);return Math.max((BH+.12)/(2*t),(BW+.12)/(2*t*C.aspect))};
  const sted=n=>n==='gang'?[V(4.6+Math.max(4.05,4.05*1.6/C.aspect),1.56,DZ),V(4.6,1.5,DZ)]:n==='tavle'?[V(0,BY,-4.12+dist()),mid.clone()]:n==='vindue'?[V(-.9,1.6,1.1),V(-4.5,1.72,-.15)]:[V(.34,1.2,2.2),V(0,1.62,-4.1)];
  let pos,look,anim=0,naeste=null;const smooth=x=>x*x*(3-2*x);
- const render=()=>{C.position.copy(pos);C.lookAt(look);R.render(S,C)};
+ /* stille billeder tegnes altid i fuld skarphed; kun bevægelse skrues ned */
+ let skarp=false,flyt=false;const render=still=>{still=!!still;if(still!==skarp){skarp=still;if(trin_)size()}C.position.copy(pos);C.lookAt(look);R.render(S,C)};
  /* langsom computer: skru trinvist ned for opløsning og skygger, så bevægelserne bliver ved med at være flydende */
- let trin_=0,maal=[],forrige=0;const tempo=graense=>{const t=performance.now(),d=t-forrige;forrige=t;if(d>400||trin_>2)return;maal.push(d);if(maal.length<24)return;const m=[...maal].sort((a,b)=>a-b)[12];maal=[];if(m>graense){trin_++;if(trin_===2){sun.castShadow=false;S.traverse(o=>{if(o.material)o.material.needsUpdate=true})}size()}};
- const size=()=>{const w=innerWidth,h=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,w*h>2.2e6?1:1.5)*[1,.8,.7,.5][trin_]);R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};
+ let trin_=0,maal=[],forrige=0;const tempo=graense=>{const t=performance.now(),d=t-forrige;forrige=t;if(d>1500||trin_>2)return;maal.push(d);if(maal.length<24&&(maal.length<4||maal.reduce((a,b)=>a+b,0)<1500))return;const m=[...maal].sort((a,b)=>a-b)[maal.length>>1];maal=[];if(m>graense){trin_++;if(trin_===2){sun.castShadow=false;S.traverse(o=>{if(o.material)o.material.needsUpdate=true})}size()}};
+ const size=()=>{const w=innerWidth,h=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,w*h>2.2e6?1:1.5)*[1,.8,.7,.5][skarp?0:trin_]);R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};
  const rolig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
  let nu='gang';const me={};
  /* ---------- eleverne: én figur pr. deltager. Kigger mod lokal +z. Led: hofte, knæ, skulder ---------- */
@@ -138,13 +139,13 @@ self.Klasse=function(cv,onmove){
  me.elever=liste=>{const vil=new Map(liste);let nyt=false;EL.forEach((e,id)=>{if(vil.get(id)!==e.navn){S.remove(e.g);e.vaek=vil.has(id);if(!e.vaek)EL.delete(id);nyt=true}});
   liste.forEach(([id,navn])=>{const g=EL.get(id);if(g&&g.navn===navn)return;const brugt=new Set([...EL.values()].filter(e=>e.id!==id).map(e=>e.nr));let nr=g?g.nr:0;if(!g)while(brugt.has(nr))nr++;if(nr>=PL.length)return;const e=lavElev(id,navn,nr);e.nr=nr;e.saede=SAEDE[nr];EL.set(id,e);nyt=true;const t=nu_();
    if(nu==='gang'&&!iTur){iKoe(e);if(!g&&!foerst&&!rolig()){const [x,z,p,r]=PL[nr],v=z>DØR,ud=v?7.4:-1.1,gx=x<5.5?Math.max(x+.5,5.55):x+.55;e.pos=V2(gx,ud);e.p={...POSE.staa};e.ret=v?Math.PI:0;tur(e,t,[[gx,z],[x,z]],p,r,2.1);e.vink=t+Math.abs(ud-z)/2.1+1.9;stil(e,t)}else stil(e,t)}else{iKlasse(e);stil(e,t)}});
-  foerst=false;if(nyt&&!iTur){if(nu==='gang'&&!rolig())liv();else render()}return liste.filter(([id])=>!EL.has(id)).map(x=>x[1])};
+  foerst=false;if(nyt&&!iTur){if(nu==='gang'&&!rolig())liv();else render(nu!=='gang'&&!flyt)}return liste.filter(([id])=>!EL.has(id)).map(x=>x[1])};
  /* alle går ind i klassen. Giver tilbage, hvor længe kameraet skal vente */
  const gaaInd=t0=>{const L=[...EL.values()];if(!L.length)return 0;const mel=Math.min(.45,3.8/L.length),S_=[...L].map(e=>e.saede).sort((a,b)=>b.l-a.l);L.sort((a,b)=>Math.hypot(a.pos.x-4.6,a.pos.z-DØR)-Math.hypot(b.pos.x-4.6,b.pos.z-DØR)).forEach((e,i)=>{e.saede=S_[i];if(e.tur)iKoe(e);const s=e.saede,x=e.pos.x,z=e.pos.z,ryk=(i%3-1)*.1;tur(e,t0+1.45+i*mel,[...(x<5.5?[[5.45,z]]:[]),[5.5,DØR+(z>DØR?.25:-.25)],[4.75,DØR],[4.1,DØR-.06],[3.6,2.98+ryk],[s.gang,2.95+ryk],[s.gang,s.z],[s.x,s.z]],'stol',Math.PI,2.9);e.tur.ind=true;e.vink=0});return .75+L.length*mel};
  me.rect=()=>{const [p,l]=sted('tavle'),c=C.clone();c.position.copy(p);c.lookAt(l);c.updateMatrixWorld();const a=V(-BW/2,BY+BH/2,-4.12).project(c),b=V(BW/2,BY-BH/2,-4.12).project(c),W=innerWidth,H=innerHeight;return {l:(a.x+1)/2*W,t:(1-a.y)/2*H,w:(b.x-a.x)/2*W,h:(a.y-b.y)/2*H}};
  const stop=()=>{cancelAnimationFrame(anim);naeste=null;iTur=false};
- me.saet=n=>{stop();nu=n;[pos,look]=sted(n);dg.rotation.y=n==='gang'?0:1.6;stilOp();render();if(n==='gang')liv()};
- me.til=(n,ms,cb)=>{if(rolig()||document.hidden)return me.saet(n),cb&&cb();stop();const a=pos.clone(),b=look.clone(),[p,l]=sted(n);nu=n;dg.rotation.y=1.6;stilOp();const t0=performance.now();const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/ms)),e=smooth(k);pos.lerpVectors(a,p,e);look.lerpVectors(b,l,e);render();if(k<1)anim=requestAnimationFrame(f);else cb&&cb()};anim=requestAnimationFrame(f)};
+ me.saet=n=>{stop();flyt=false;nu=n;[pos,look]=sted(n);dg.rotation.y=n==='gang'?0:1.6;stilOp();render(n!=='gang');if(n==='gang')liv()};
+ me.til=(n,ms,cb)=>{if(rolig()||document.hidden)return me.saet(n),cb&&cb();stop();const a=pos.clone(),b=look.clone(),[p,l]=sted(n);nu=n;flyt=true;dg.rotation.y=1.6;stilOp();const t0=performance.now();const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/ms)),e=smooth(k);pos.lerpVectors(a,p,e);look.lerpVectors(b,l,e);flyt=k<1;render(!flyt);if(k<1)anim=requestAnimationFrame(f);else cb&&cb()};anim=requestAnimationFrame(f)};
  /* turen: døren går op, ind i klassen, hen bagved, sætter sig, kigger ned og op, og helt hen til tavlen */
  me.ind=(lyd,cb)=>{if(rolig())return me.saet('tavle'),cb();stop();nu='gang';iTur=true;cancelAnimationFrame(loop);const vent=gaaInd(nu_());const [g0,l0]=sted('gang'),[t1,m1]=sted('tavle');
   const K=[[0,g0,l0],[1.5,g0,l0],[3.1,V(5.3,1.62,DZ),V(2,1.5,2.4)],[4.1,V(3.75,1.62,3.12),V(0,1.45,-1.4)],[5.4,V(2.1,1.62,3.02),V(-.6,1.5,-4)],[6.6,V(.6,1.62,2.86),V(-.1,1.6,-4.1)],[7.7,V(.34,1.2,2.2),V(.3,.75,1.1)],[8.7,V(.34,1.2,2.2),V(.36,.74,1.35)],[9.9,V(.34,1.2,2.2),V(0,1.66,-4.1)],[10.7,V(.34,1.2,2.2),V(0,1.7,-4.1)],[13.2,t1,m1]].map((k,i)=>i?[k[0]+vent,k[1],k[2]]:k);
@@ -154,8 +155,8 @@ self.Klasse=function(cv,onmove){
    let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const a=K[i],b=K[i+1],k=Math.min(1,(t-a[0])/(b[0]-a[0])),stille=i<1||i>5,q=stille?smooth(k):k;
    if(stille){pos=a[1].clone().lerp(b[1],q);look=a[2].clone().lerp(b[2],q)}else{pos=cat(K[i-1][1],a[1],b[1],K[i+2][1],k);look=cat(K[i-1][2],a[2],b[2],K[i+2][2],k)}
    if(tk>1.6&&tk<6.5){const g=(tk-1.6)*5.6;pos.y+=Math.abs(Math.sin(g))*.035*Math.min(1,(6.5-tk)*2);const s=Math.floor(g/Math.PI);en('s'+s,lyd.skridt)}
-   if(tk>6.9)en('st',lyd.stol);render();if(t<K[K.length-1][0])anim=requestAnimationFrame(f);else{nu='tavle';iTur=false;stilOp();cb()}};anim=requestAnimationFrame(f)};
- me.tegn=f=>{bx.drawImage(bund,0,0);if(f)f(bx,2100,1100);bt.needsUpdate=true;if(pos)render()};
+   if(tk>6.9)en('st',lyd.stol);render();if(t<K[K.length-1][0])anim=requestAnimationFrame(f);else{nu='tavle';iTur=false;stilOp();render(true);cb()}};anim=requestAnimationFrame(f)};
+ me.tegn=f=>{bx.drawImage(bund,0,0);if(f)f(bx,2100,1100);bt.needsUpdate=true;if(pos)render(nu!=='gang'&&!iTur&&!flyt)};
  size();R.shadowMap.autoUpdate=true;me.tegn();me.saet('gang');
  addEventListener('resize',()=>{size();me.saet(nu);onmove()});me.nu=()=>nu;me.trin=()=>trin_;return me};
 /* den grønne tavle med kridtstøv og svampestrøg, brugt både i 3D og som reserve */
