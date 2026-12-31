@@ -75,9 +75,9 @@ details summary{font-weight:700;cursor:pointer;padding:10px 0;min-height:44px}
 .gang .elev{position:absolute;left:3vw;right:3vw;bottom:3.5vh;display:flex;flex-wrap:wrap;gap:.8vw;align-items:flex-end;max-height:30vh;padding-right:0}
 .navn{background:var(--papir);border-radius:5px;padding:.25em .8em;font-weight:700;font-size:clamp(15px,1.7vw,32px);box-shadow:0 3px 8px rgba(40,25,5,.35);border-top:.32em solid #e0662b}
 .navn:nth-child(3n+2){border-color:#2f6fb5}.navn:nth-child(3n){border-color:#3b8a4c}
-.seddel{position:absolute;right:5vw;top:9vh;width:min(24vw,46vh);background:var(--papir);padding:1.3vw;text-align:center;font-weight:700;font-size:clamp(14px,1.35vw,25px);line-height:1.35;transform:rotate(1.6deg);box-shadow:0 8px 22px rgba(40,25,5,.4)}
+.seddel{position:absolute;right:4vw;top:4vh;width:min(19.5vw,34.5vh);background:var(--papir);padding:min(1vw,1.6vh);text-align:center;font-weight:700;font-size:clamp(13px,min(1.3vw,2.3vh),25px);line-height:1.25;transform:rotate(1.6deg);box-shadow:0 8px 22px rgba(40,25,5,.4)}
 .seddel::before{content:"";position:absolute;left:36%;top:-1.3vh;width:28%;height:2.8vh;background:rgba(240,226,170,.85);transform:rotate(-3deg)}
-.seddel svg{width:100%;height:auto;display:block;margin:.4em 0}.seddel .code{font-size:clamp(28px,3.2vw,60px);line-height:1.15;letter-spacing:.12em}.seddel small{display:block;font-weight:400;font-size:13px;overflow-wrap:anywhere}
+.seddel svg{width:100%;height:auto;display:block;margin:.4em 0}.seddel .code{font-size:clamp(22px,min(2.6vw,4.2vh),54px);line-height:1;letter-spacing:.12em}.seddel small{display:block;font-weight:400;font-size:13px;overflow-wrap:anywhere}
 /* ---------- skærm: tavlen ---------- */
 .tavle{position:fixed;left:var(--l,3vw);top:var(--t,5vh);width:var(--w,94vw);height:var(--h,88vh);container-type:size;color:var(--kridt);--u:min(1cqw,1.9cqh)}
 .flad .tavle{background:var(--tavle);outline:14px solid #b07a45}.flad .tavle>canvas.sk{position:absolute;inset:0;width:100%;height:100%}
@@ -129,9 +129,9 @@ details summary{font-weight:700;cursor:pointer;padding:10px 0;min-height:44px}
 .skaerm .lag{font-size:17px}#pvb{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:25;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--papir);border:2px solid var(--blaek);border-radius:12px;padding:8px 8px 8px 16px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 </style>
 <div id="app"><div class="pick"><h1>Tilbage til folkeskolen</h1><p>Finder klasselokalet …</p></div></div>
-<script src="kort.js?v=7"></script>
-<script src="spoergsmaal.js?v=7"></script>
-<script src="klasse.js?v=7"></script>
+<script src="kort.js?v=9"></script>
+<script src="spoergsmaal.js?v=9"></script>
+<script src="klasse.js?v=9"></script>
 <script>
 'use strict';
 {
@@ -310,7 +310,7 @@ async function screenApp(){awake();
  function enter(phase,s,i){G.phase=phase;G.s=s;G.i=i;if(erQ()&&!cur()){G.phase=phase='score'}
   if(phase==='q'){G.ends=Date.now()+(held?36e5:cur().s*1000);snd.q()}if(phase==='lock'){lockAt=Date.now();snd.lock()}if(phase==='reveal'){const q=cur(),t=trin(q);giv(q);if(!t||rolig())snd.ok();else{const D=[523,587,659,698,784,880,988,1047];for(let i=0;i<t.n;i++)snd.tone(D[Math.max(0,Math.min(7,(t.n>8?Math.floor(i*8/t.n):8-t.n+i)))],.3,t.st+t.d*i)}}if(phase==='geo'){givGeo();snd.ok()}
   if(phase==='fri'){G.ends=Date.now()+3e5;snd.klokke()}
-  if(phase==='skema'&&!G.duks[s]){const P=Object.keys(G.players),b=Object.values(G.duks),l=P.filter(p=>!b.includes(p)),v=l.length?l:P;if(v.length)G.duks[s]=v[Math.random()*v.length|0]}
+  if((phase==='skema'||phase==='gang')&&!G.duks[s]){const P=Object.keys(G.players),b=Object.values(G.duks),l=P.filter(p=>!b.includes(p)),v=l.length?l:P;if(v.length)G.duks[s]=v[Math.random()*v.length|0]}
   if(phase==='final')snd.klokke();save();sync()}
  function next(){const f=fag();switch(G.phase){case'lobby':return go('gang',0,0);case'gang':return go('skema',0,0);case'skema':return go(f==='F'?'fri':'intro',G.s,0);case'intro':return go('q',G.s,0);case'q':return go('lock');case'lock':return go('reveal');
   case'reveal':return G.i+1<qs(f).length?go('q',G.s,G.i+1):f==='geo'?go('geo'):slut()?go('final'):go('score');case'geo':return slut()?go('final'):go('score');case'score':case'fri':return slut()?go('final'):go('skema',G.s+1,0)}}
@@ -356,8 +356,8 @@ async function screenApp(){awake();
  const pas=()=>{const I=$('.ind'),k=I&&$('.krop',I);if(!k)return;let s=1;const for_=()=>k.scrollHeight>k.clientHeight+2||I.scrollHeight>I.clientHeight+2||I.scrollWidth>I.clientWidth+2;while(for_()&&s>.5){s-=.06;I.style.setProperty('--u',`calc(min(1cqw,1.9cqh)*${s.toFixed(2)})`)}};
  const pvBar=()=>{$('#pvb')?.remove();if(!held)return;const b=document.createElement('div');b.id='pvb';b.innerHTML='<b>Prøvevisning</b><button data-p="n">'+(G.phase==='q'||G.phase==='lock'?'Vis svaret':'Vis spørgsmålet')+'</button><button data-p="o">Tilbage til rettelserne</button>';b.onclick=e=>{const p=e.target.dataset.p;if(p==='n')enter(G.phase==='reveal'?'q':'reveal',G.s,G.i);else if(p==='o')slutPv()};document.body.append(b);$('.tools')?.remove();const im=$('.mal');if(im&&!im.complete)im.onload=pas};
  const flad=()=>{const d=document.createElement('div');d.className='tavle';d.innerHTML='<canvas class="sk" width="2100" height="1100"></canvas>';const c=d.firstChild.getContext('2d');self.tavleBund(c,2100,1100);skema(c,2100,1100);app.prepend(d)};
- function patch(q){const P=Object.values(G.players);
-  if(G.phase==='lobby'){const e=$('.elev');if(e)e.innerHTML=P.map(n=>`<span class="navn">${esc(n)}</span>`).join('')||'<span class="navn">Gangen er tom. Scan koden for at stille dig i kø.</span>';return}
+ function patch(q){const P=Object.values(G.players),ej=K?K.elever(Object.entries(G.players)):P;
+  if(G.phase==='lobby'){const e=$('.elev');if(e)e.innerHTML=ej.map(n=>`<span class="navn">${esc(n)}</span>`).join('')||(P.length?'':'<span class="navn">Gangen er tom. Scan koden for at stille dig i kø.</span>');return}
   if(q){const c=$('#cnt'),A=G.ans[q.id]||{};if(c)c.textContent=Object.keys(G.players).filter(p=>A[p]!=null).length+' af '+P.length+' har svaret'}
   if(q&&q.k==='tegn')$$('[data-godk]').forEach(g=>{const o=godk(q,g.dataset.godk);g.classList.toggle('nejt',!o);$('b',g).textContent=o?'✓ +'+((G.pts[q.id]||{})[g.dataset.godk]||0):'✗ 0';g.setAttribute('aria-label',(G.players[g.dataset.godk]||'')+(o?', godkendt':', ikke godkendt'))});
   if(G.phase==='score'||G.phase==='final'){const e=$('.stil'),L=ranking();if(e){e.className='stil'+(L.length>(G.phase==='final'?5:8)?' to':'');e.style.setProperty('--n',Math.ceil(L.length/2));e.innerHTML=L.map(x=>`<div><span>${x.r}.</span><span>${esc(x.n)}</span><span>${fmt(x.s)}${G.phase==='final'?` <small>snit ${snit(x.p)}</small>`:' point'}</span></div>`).join('')||'<p>Ingen elever endnu</p>'}}}
