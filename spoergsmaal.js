@@ -6,7 +6,7 @@
    order: o i rigtig rækkefølge (blandes for klassen)
    komma: w = sætningen uden komma, a = numrene på de ord, der skal have komma efter sig (0 = første ord)
    ord: w = sætningen, a = nummeret på det rigtige ord
-   kort: by, land, lat, lon
+   kort: by, land, lat, lon. I geografi gives pointene samlet til sidst, i andre fag med det samme
    Pynt på tavlen: big = stor tekst, fig = tegning, img = billede. s = sekunder. f = forklaring ved svaret. */
 self.PLAN=['mat','dan','F','bil','geo','F','nat','kem','F','his','rel'];
 self.TID=['8.00','8.45','9.30','9.50','10.35','11.20','12.00','12.45','13.30','13.45','14.30','15.15'];
@@ -56,7 +56,7 @@ his:{t:'Historie',d:'Fra pyramiderne til Berlinmuren.',q:[
  {id:'h5',k:'mc',s:25,q:'Hvilken krig varede fra 1337 til 1453?',o:['Hundredårskrigen','Trediveårskrigen','Syvårskrigen','Rosekrigene'],a:0,f:'Hundredårskrigen mellem England og Frankrig varede altså 116 år.'}]},
 rel:{t:'Religion',d:'Seks spørgsmål om seks religioner.',q:[
  {id:'r1',k:'mc',s:25,q:'Hvad hedder Thors hammer?',o:['Gungner','Draupner','Mjølner','Skidbladner'],a:2,f:'Gungner er Odins spyd, Draupner hans ring, og Skidbladner er Frejs skib.'},
- {id:'r2',k:'mc',s:25,q:'I hvilken by ligger Kabaen?',o:['Mekka','Medina','Jerusalem','Kairo'],a:0,f:'Muslimer verden over beder i retning af Kabaen i Mekka.'},
+ {id:'r7',k:'kort',s:45,by:'Mekka',land:'Saudi-Arabien',lat:21.42,lon:39.83,f:'Muslimer verden over beder i retning af Kabaen i Mekka.'},
  {id:'r3',k:'mc',s:25,q:'Hvad hedder jødernes ugentlige hviledag?',o:['Hanukka','Sabbat','Pesach','Purim'],a:1,f:'Sabbatten varer fra fredag aften til lørdag aften.'},
  {id:'r4',k:'mc',s:25,q:'Hvilken religion er lysfesten diwali først og fremmest kendt fra?',o:['Buddhisme','Shinto','Islam','Hinduisme'],a:3,f:'Diwali fejres også af jainister, sikher og nogle buddhister.'},
  {id:'r5',k:'mc',s:25,q:'Hvad hedder buddhismens mål, hvor lidelsen hører op?',o:['Karma','Nirvana','Samsara','Dharma'],a:1,f:'Nirvana er friheden fra samsara, kredsløbet af genfødsler.'},
