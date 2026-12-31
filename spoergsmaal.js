@@ -3,7 +3,7 @@
    farve: mix = de to farver der blandes, hex = facit, navn = farvens navn. Eleverne finder farven på et farvekort
    num: a = tal, u = enhed. Tættest på får flest point
    tegn: form = figuren, eleverne skal tegne (se FORM i index.html). Vurderes automatisk, og værten kan ændre det
-   order: o i rigtig rækkefølge (blandes for klassen)
+   order: tidslinje. o i rigtig rækkefølge, skrevet som 'begivenhed | årstal' (blandes for klassen)
    komma: w = sætningen uden komma, a = numrene på de ord, der skal have komma efter sig (0 = første ord)
    ord: w = sætningen, a = nummeret på det rigtige ord
    kort: by, land, lat, lon. I geografi gives pointene samlet til sidst, i andre fag med det samme
@@ -48,12 +48,10 @@ kem:{t:'Kemi',d:'Formler og det periodiske system. Husk kittel og briller.',q:[
  {id:'k3',k:'mc',s:25,q:'Hvilket grundstof er nummer 1 i det periodiske system?',o:['Helium','Brint','Ilt','Kulstof'],a:1,f:'Brint, også kaldet hydrogen, har kun én proton.'},
  {id:'k4',k:'mc',s:30,q:'Hvad er formlen for alkoholen i dit glas?',o:['CH₄','H₂O₂','NH₃','C₂H₅OH'],a:3,f:'Ethanol. De andre er metan, brintoverilte og ammoniak, så hold dig fra dem.'},
  {id:'k5',k:'mc',s:25,q:'Hvad er pH-værdien i rent vand?',o:['0','7','10','14'],a:1,f:'7 er neutralt. Lavere er surt, højere er basisk.'}]},
-his:{t:'Historie',d:'Fra pyramiderne til Berlinmuren.',q:[
+his:{t:'Historie',d:'Fra pyramiderne til AGF.',q:[
  {id:'h1',k:'mc',s:25,q:'Hvilken by blev begravet, da Vesuv gik i udbrud i år 79?',o:['Troja','Kartago','Sparta','Pompeji'],a:3,f:'Aske og sten dækkede byen, som blev gravet frem igen fra 1700-tallet.'},
  {id:'h2',k:'num',s:35,q:'Hvilket år faldt Berlinmuren?',a:1989,u:'år',f:'Den 9. november 1989, efter 28 år.'},
- {id:'h3',k:'order',s:50,q:'Sæt i rækkefølge. Det ældste først.',o:['Keopspyramiden bygges','Julius Cæsar myrdes','Columbus når Amerika','Den franske revolution'],f:'Cirka 2560 f.Kr., 44 f.Kr., 1492 og 1789.'},
- {id:'h4',k:'mc',s:25,q:'Hvilket land gav USA Frihedsgudinden?',o:['Storbritannien','Frankrig','Italien','Spanien'],a:1,f:'Hun blev indviet i New York i 1886.'},
- {id:'h5',k:'mc',s:25,q:'Hvilken krig varede fra 1337 til 1453?',o:['Hundredårskrigen','Trediveårskrigen','Syvårskrigen','Rosekrigene'],a:0,f:'Hundredårskrigen mellem England og Frankrig varede altså 116 år.'}]},
+ {id:'h6',k:'order',s:120,q:'Læg begivenhederne på tidslinjen',o:['Keopspyramiden bygges | ca. 2560 f.Kr.','Julius Cæsar myrdes | 44 f.Kr.','Vikinger plyndrer Lindisfarne | 793','Columbus når Amerika | 1492','Den franske revolution | 1789','Danmark får sin første grundlov | 1849','Titanic synker | 1912','Første menneske på Månen | 1969','AGF\'s seneste pokaltriumf | 1996'],f:''}]},
 rel:{t:'Religion',d:'Seks spørgsmål om seks religioner.',q:[
  {id:'r1',k:'mc',s:25,q:'Hvad hedder Thors hammer?',o:['Gungner','Draupner','Mjølner','Skidbladner'],a:2,f:'Gungner er Odins spyd, Draupner hans ring, og Skidbladner er Frejs skib.'},
  {id:'r7',k:'kort',s:45,by:'Mekka',land:'Saudi-Arabien',lat:21.42,lon:39.83,f:'Muslimer verden over beder i retning af Kabaen i Mekka.'},
