@@ -20,5 +20,5 @@ Vælg **Ret spørgsmål** på forsiden. Rettelserne gemmes i browseren på den c
 ## Teknik
 
 - Rene filer uden byggetrin: `index.html` (spillet), `klasse.js` (klasseværelset i 3D), `spoergsmaal.js` (spørgsmål), `kort.js` (verdenskort).
-- Telefoner og storskærm taler sammen gennem tre offentlige MQTT-servere på samme tid. Det er nok, at én af dem virker. Skriv kun fornavne, for trafikken er ikke krypteret mellem deltagerne.
+- Telefoner og storskærm taler sammen gennem fire offentlige MQTT-servere på samme tid. Det er nok, at én af dem virker. Skriv kun fornavne, for trafikken er ikke krypteret mellem deltagerne.
 - Malerierne er offentligt frie værker. Kortet er fra Natural Earth. Skrifterne Andika og Playwrite er under SIL Open Font License. `bib` indeholder three.js, MQTT.js og qrcode-generator, alle under MIT.

@@ -129,7 +129,7 @@ details summary{font-weight:700;cursor:pointer;padding:10px 0;min-height:44px}
 {
 const inClaude=!!(self.claude&&self.claude.use);
 const TITEL='Tilbage til folkeskolen',ART_URL='';
-const BROKERS=self.TF_BROKERS||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'],PRE='folkeskolen-7b-9x2q/';
+const BROKERS=self.TF_BROKERS||['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'],PRE='folkeskolen-7b-9x2q/';
 /* ---------- små hjælpere ---------- */
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
