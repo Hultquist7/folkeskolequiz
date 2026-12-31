@@ -2,6 +2,7 @@
    mc: o = svarmuligheder, a = nummeret på det rigtige (0 = første).
    farve: mix = de to farver der blandes, hex = facit, navn = farvens navn. Eleverne finder farven på et farvekort
    num: a = tal, u = enhed. Tættest på får flest point
+   tegn: form = figuren, eleverne skal tegne (se FORM i index.html). Vurderes automatisk, og værten kan ændre det
    order: o i rigtig rækkefølge (blandes for klassen)
    komma: w = sætningen uden komma, a = numrene på de ord, der skal have komma efter sig (0 = første ord)
    ord: w = sætningen, a = nummeret på det rigtige ord
@@ -10,8 +11,8 @@
 self.PLAN=['mat','dan','F','bil','geo','F','nat','kem','F','his','rel'];
 self.TID=['8.00','8.45','9.30','9.50','10.35','11.20','12.00','12.45','13.30','13.45','14.30','15.15'];
 self.FAG={
-mat:{t:'Matematik',d:'Lommeregneren må blive i tasken. Her er ingen regnestykker.',q:[
- {id:'m1',k:'mc',s:25,q:'Hvad hedder figuren?',fig:'trapez',o:['Rombe','Trapez','Parallelogram','Deltoide'],a:1,f:'Et trapez har to parallelle sider, som ikke er lige lange.'},
+mat:{t:'Matematik',d:'Lommeregneren må blive i tasken. Her er ingen regnestykker, men du skal kunne tegne.',q:[
+ {id:'m1',k:'tegn',s:45,q:'Hvordan ser et trapez ud?',form:'trapez',f:'Et trapez har to parallelle sider, som ikke er lige lange.'},
  {id:'m2',k:'mc',s:25,q:'Hvordan begynder pi?',big:'π',o:['3,1514','3,1451','3,4115','3,1415'],a:3,f:'3,14159 og så videre. Decimalerne stopper aldrig og gentager sig ikke.'},
  {id:'m3',k:'mc',s:25,q:'Hvad kaldes tallet phi også?',big:'φ',o:['Det gyldne snit','Den magiske tier','Det uendelige tal','Cirklens konstant'],a:0,f:'Phi er cirka 1,618 og kaldes det gyldne snit.'},
  {id:'m4',k:'mc',s:25,q:'Hvad hedder den længste side i en retvinklet trekant?',fig:'trekant',o:['Katete','Median','Hypotenuse','Diagonal'],a:2,f:'Hypotenusen ligger over for den rette vinkel. De to andre sider er kateter.'},
